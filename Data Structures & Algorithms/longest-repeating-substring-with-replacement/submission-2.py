@@ -1,0 +1,21 @@
+class Solution:
+    def characterReplacement(self, s: str, k: int) -> int:
+        count = {}
+        maxCount = 0
+        maxLen = 0
+
+        left = 0
+        for right in range(len(s)):
+            # updates count of char
+            count[s[right]] = count.get(s[right], 0) + 1
+            # update highest/max count for every char
+            maxCount = max(maxCount, count.get(s[right]))
+
+            winLen = right - left + 1
+            if winLen - maxCount > k:
+                count[s[left]] -= 1
+                left += 1
+            # update max len with new winLen
+            maxLen = max(maxLen, right - left + 1)
+
+        return maxLen
